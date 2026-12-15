@@ -12,9 +12,9 @@
   --cta-fg: hsl(210 28% 10%);
   --on-dark: hsl(210 40% 98%);
   --pad-x: clamp(1.25rem, 4vw, 3.5rem);
-  --font-display-stack: var(--font-display), 'Noto Serif SC', 'Songti SC', serif;
+  --font-display-stack: 'Fraunces', 'Noto Serif SC', 'Songti SC', serif;
   --font-brand-stack: 'Noto Serif SC', 'Songti SC', serif;
-  --font-body-stack: var(--font-body), 'Source Sans 3', 'Noto Sans SC', system-ui, sans-serif;
+  --font-body-stack: 'Source Sans 3', 'Noto Sans SC', system-ui, sans-serif;
 
   box-sizing: border-box;
   min-height: 100svh;

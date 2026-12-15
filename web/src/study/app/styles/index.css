@@ -35,17 +35,12 @@
     --hanzi-stroke: #15202b;
     --hanzi-outline: #94a3b8;
     --hanzi-highlight: #0f766e;
-    /* System fallbacks only on :root — Next font vars live on .marketing-fonts */
-    --font-display-stack: 'Noto Serif SC', 'Songti SC', serif;
+    --font-display-stack: 'Fraunces', 'Noto Serif SC', 'Songti SC', serif;
     --font-brand-stack: 'Noto Serif SC', 'Songti SC', serif;
     --font-body-stack: 'Source Sans 3', 'Noto Sans SC', system-ui, sans-serif;
   }
 
-  /* Re-resolve stacks where next/font variables are actually defined */
   .marketing-fonts {
-    --font-display-stack: var(--font-display), 'Noto Serif SC', 'Songti SC', serif;
-    --font-brand-stack: 'Noto Serif SC', 'Songti SC', serif;
-    --font-body-stack: var(--font-body), 'Source Sans 3', 'Noto Sans SC', system-ui, sans-serif;
     font-family: var(--font-body-stack);
   }
 

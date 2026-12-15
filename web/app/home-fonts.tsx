@@ -1,6 +1,4 @@
 export {
-  fontBody,
-  fontDisplay,
   homeFontVariables,
   MarketingFontLinks,
   marketingFontVariables,
