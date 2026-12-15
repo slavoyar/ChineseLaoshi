@@ -647,8 +647,8 @@
   }
 
   /* Default / up */
-  :global(.motionReady) [data-reveal],
-  :global(.motionReady) [data-reveal='up'] {
+  .root:global(.motionReady) [data-reveal],
+  .root:global(.motionReady) [data-reveal='up'] {
     opacity: 0;
     transform: translateY(22px);
     transition:
@@ -658,52 +658,52 @@
       filter 720ms ease;
   }
 
-  :global(.motionReady) [data-reveal='left'] {
+  .root:global(.motionReady) [data-reveal='left'] {
     opacity: 0;
     transform: translateX(-28px);
   }
 
-  :global(.motionReady) [data-reveal='right'] {
+  .root:global(.motionReady) [data-reveal='right'] {
     opacity: 0;
     transform: translateX(28px);
   }
 
-  :global(.motionReady) [data-reveal='fade'] {
+  .root:global(.motionReady) [data-reveal='fade'] {
     opacity: 0;
     transform: none;
   }
 
-  :global(.motionReady) [data-reveal='scale'] {
+  .root:global(.motionReady) [data-reveal='scale'] {
     opacity: 0;
     transform: scale(0.96);
   }
 
   /* Soft ink wipe — tasteful, not theatrical */
-  :global(.motionReady) [data-reveal='clip'] {
+  .root:global(.motionReady) [data-reveal='clip'] {
     opacity: 0.25;
     transform: none;
     filter: saturate(0.85);
     clip-path: inset(0 0 18% 0);
   }
 
-  :global(.motionReady) [data-reveal]:global(.isVisible),
-  :global(.motionReady) [data-reveal='up']:global(.isVisible),
-  :global(.motionReady) [data-reveal='left']:global(.isVisible),
-  :global(.motionReady) [data-reveal='right']:global(.isVisible),
-  :global(.motionReady) [data-reveal='fade']:global(.isVisible),
-  :global(.motionReady) [data-reveal='scale']:global(.isVisible) {
+  .root:global(.motionReady) [data-reveal]:global(.isVisible),
+  .root:global(.motionReady) [data-reveal='up']:global(.isVisible),
+  .root:global(.motionReady) [data-reveal='left']:global(.isVisible),
+  .root:global(.motionReady) [data-reveal='right']:global(.isVisible),
+  .root:global(.motionReady) [data-reveal='fade']:global(.isVisible),
+  .root:global(.motionReady) [data-reveal='scale']:global(.isVisible) {
     opacity: 1;
     transform: none;
   }
 
-  :global(.motionReady) [data-reveal='clip']:global(.isVisible) {
+  .root:global(.motionReady) [data-reveal='clip']:global(.isVisible) {
     opacity: 1;
     filter: none;
     clip-path: inset(0 0 0 0);
   }
 
   /* Stagger children once the parent is visible */
-  :global(.motionReady) [data-reveal='stagger'] > * {
+  .root:global(.motionReady) [data-reveal='stagger'] > * {
     opacity: 0;
     transform: translateY(16px);
     transition:
@@ -711,42 +711,42 @@
       transform 560ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  :global(.motionReady) [data-reveal='stagger']:global(.isVisible) > *:nth-child(1) {
+  .root:global(.motionReady) [data-reveal='stagger']:global(.isVisible) > *:nth-child(1) {
     transition-delay: 40ms;
   }
-  :global(.motionReady) [data-reveal='stagger']:global(.isVisible) > *:nth-child(2) {
+  .root:global(.motionReady) [data-reveal='stagger']:global(.isVisible) > *:nth-child(2) {
     transition-delay: 110ms;
   }
-  :global(.motionReady) [data-reveal='stagger']:global(.isVisible) > *:nth-child(3) {
+  .root:global(.motionReady) [data-reveal='stagger']:global(.isVisible) > *:nth-child(3) {
     transition-delay: 180ms;
   }
-  :global(.motionReady) [data-reveal='stagger']:global(.isVisible) > *:nth-child(4) {
+  .root:global(.motionReady) [data-reveal='stagger']:global(.isVisible) > *:nth-child(4) {
     transition-delay: 250ms;
   }
-  :global(.motionReady) [data-reveal='stagger']:global(.isVisible) > *:nth-child(5) {
+  .root:global(.motionReady) [data-reveal='stagger']:global(.isVisible) > *:nth-child(5) {
     transition-delay: 320ms;
   }
-  :global(.motionReady) [data-reveal='stagger']:global(.isVisible) > *:nth-child(n + 6) {
+  .root:global(.motionReady) [data-reveal='stagger']:global(.isVisible) > *:nth-child(n + 6) {
     transition-delay: 380ms;
   }
 
-  :global(.motionReady) [data-reveal='stagger']:global(.isVisible) > * {
+  .root:global(.motionReady) [data-reveal='stagger']:global(.isVisible) > * {
     opacity: 1;
     transform: none;
   }
 
-  :global(.motionReady) [data-reveal='stagger'] {
+  .root:global(.motionReady) [data-reveal='stagger'] {
     opacity: 1;
     transform: none;
   }
 
   /* Modes band wash breathes in with the section */
-  :global(.motionReady) .modesSection:not(:global(.isVisible))::before {
+  .root:global(.motionReady) .modesSection:not(:global(.isVisible))::before {
     opacity: 0.03;
     transition: opacity 900ms ease;
   }
 
-  :global(.motionReady) .modesSection:global(.isVisible)::before {
+  .root:global(.motionReady) .modesSection:global(.isVisible)::before {
     opacity: 0.1;
   }
 
@@ -754,8 +754,8 @@
     transform-origin: left center;
   }
 
-  :global(.motionReady.reduceMotion) [data-reveal],
-  :global(.motionReady.reduceMotion) [data-reveal='stagger'] > * {
+  .root:global(.motionReady.reduceMotion) [data-reveal],
+  .root:global(.motionReady.reduceMotion) [data-reveal='stagger'] > * {
     opacity: 1 !important;
     transform: none !important;
     filter: none !important;
