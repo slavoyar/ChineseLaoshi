@@ -10,6 +10,8 @@ const copy = {
     title: 'About Chinese Laoshi',
     intro:
       'Chinese Laoshi (中国老师) helps you write Chinese characters online and drill Mandarin translations with your own flashcards — free, in the browser on phone, tablet, or desktop.',
+    introMore:
+      'It is built for learners who bring their own vocabulary: class lists, textbook chapters, or words from daily life. You practice handwriting and flashcard drills on the same decks, then optionally sign in so that vocabulary follows you across devices.',
     featuresTitle: 'Features',
     handwritingFeatureLead: 'Handwriting practice',
     handwritingFeatureBody: ' — write Chinese characters with touch or mouse and get stroke feedback.',
@@ -35,6 +37,9 @@ const copy = {
     faqPhoneQuestion: 'Does handwriting practice work on phones?',
     faqPhoneAnswer:
       'Yes. Draw characters with your finger on a phone or tablet, or with a mouse on desktop, and get stroke-order feedback.',
+    faqHskQuestion: 'Is Chinese Laoshi an HSK course?',
+    faqHskAnswer:
+      'No. It is a practice tool for vocabulary you choose. You can organize decks by HSK level or any other scheme, but there is no fixed built-in curriculum.',
     openSourceTitle: 'Open source',
     openSourceBody: 'The project is open source on',
     contactTitle: 'Contact',
@@ -47,6 +52,8 @@ const copy = {
     title: 'О проекте Chinese Laoshi',
     intro:
       'Chinese Laoshi (中国老师) помогает писать иероглифы онлайн и тренировать переводы с собственными карточками — бесплатно в браузере на телефоне, планшете или компьютере.',
+    introMore:
+      'Сервис для тех, кто приносит свой словарь: списки с занятий, главы учебника или слова из жизни. Письмо и карточки работают на одних и тех же колодах; по желанию войдите в аккаунт, чтобы словарь был на всех устройствах.',
     featuresTitle: 'Возможности',
     handwritingFeatureLead: 'Письмо',
     handwritingFeatureBody: ' — рисуйте иероглифы пальцем или мышью и получайте обратную связь по чертам.',
@@ -70,6 +77,9 @@ const copy = {
     faqPhoneQuestion: 'Письмо работает на телефоне?',
     faqPhoneAnswer:
       'Да. Рисуйте иероглифы пальцем на телефоне или планшете, или мышью на компьютере — с обратной связью по чертам.',
+    faqHskQuestion: 'Chinese Laoshi — это курс HSK?',
+    faqHskAnswer:
+      'Нет. Это инструмент практики для словаря, который выбираете вы. Колоды можно вести по уровню HSK или как угодно, но встроенной фиксированной программы нет.',
     openSourceTitle: 'Открытый код',
     openSourceBody: 'Проект с открытым исходным кодом на',
     contactTitle: 'Контакты',
