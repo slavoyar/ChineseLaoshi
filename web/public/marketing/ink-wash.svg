@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" fill="none" aria-hidden="true">
+  <g opacity="0.45">
+    <path
+      d="M80 420 C 220 180, 380 620, 560 340 C 700 140, 820 520, 980 300 C 1080 180, 1140 360, 1180 280"
+      stroke="currentColor"
+      stroke-width="70"
+      stroke-linecap="round"
+      opacity="0.18"
+    />
+    <path
+      d="M40 520 C 200 300, 340 640, 520 420 C 680 220, 780 580, 960 400 C 1060 300, 1120 480, 1160 420"
+      stroke="currentColor"
+      stroke-width="28"
+      stroke-linecap="round"
+      opacity="0.22"
+    />
+    <circle cx="180" cy="200" r="90" fill="currentColor" opacity="0.06" />
+    <circle cx="920" cy="560" r="140" fill="currentColor" opacity="0.05" />
+  </g>
+</svg>

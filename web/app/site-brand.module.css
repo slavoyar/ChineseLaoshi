@@ -5,14 +5,24 @@
   min-width: 0;
   color: inherit;
   text-decoration: none;
+  font-family: var(--font-brand-stack, 'Noto Serif SC', 'Songti SC', serif);
   font-size: 1.5rem;
   font-weight: 700;
   line-height: 1.25;
+  letter-spacing: 0.02em;
   flex-shrink: 1;
   white-space: nowrap;
 }
 
+.onDark {
+  color: hsl(210 40% 98%);
+}
+
 .brand:focus-visible {
-  outline: 2px solid hsl(var(--ring));
+  outline: 2px solid hsl(var(--ring, 222.2 84% 4.9%));
   outline-offset: 2px;
+}
+
+.onDark:focus-visible {
+  outline-color: hsl(173 55% 55%);
 }

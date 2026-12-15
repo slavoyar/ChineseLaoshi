@@ -35,11 +35,12 @@ export default defineConfig({
       timeout: 180_000,
     },
     {
-      command: 'npm run dev:web',
+      // Webpack avoids Turbopack next/font/google multi-file failures in CI.
+      command: 'npm run dev --workspace=@chinese-laoshi/web -- --webpack',
       url: 'http://localhost:3001',
       cwd: '..',
       reuseExistingServer: !process.env.CI,
-      timeout: 120_000,
+      timeout: 180_000,
     },
   ],
 });

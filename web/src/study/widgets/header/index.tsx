@@ -28,7 +28,7 @@ export const Header = () => {
 
   return (
     <>
-      <div className='h-[80px] w-full shrink-0 border-b bg-card'>
+      <div className='h-[80px] w-full shrink-0 border-b border-border/80 bg-background/95 backdrop-blur-sm'>
         <div
           className={cn(
             'm-auto flex h-full items-center p-4 md:w-9/12 xl:w-7/12',
@@ -38,7 +38,8 @@ export const Header = () => {
           <button
             type='button'
             data-tour='brand'
-            className='shrink-0 cursor-pointer text-2xl font-bold text-foreground'
+            className='shrink-0 cursor-pointer text-2xl font-bold tracking-wide text-foreground'
+            style={{ fontFamily: 'var(--font-brand-stack)' }}
             onClick={() => navigate(Route.Root)}
           >
             {APP_NAME}

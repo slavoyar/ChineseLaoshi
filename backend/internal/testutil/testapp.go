@@ -109,6 +109,7 @@ func SetupStrictAuthApp(t *testing.T) *TestApp {
 		config.DefaultTemplateEmail,
 		cookieConfig,
 		[]string{"http://localhost:5173"},
+		false,
 	)
 
 	server := httptest.NewServer(withDefaultTestOrigin(handlers.Router(authenticator, false)))
@@ -199,6 +200,7 @@ func newTestApp() (*TestApp, error) {
 		cfg.TemplateEmail,
 		cookieConfig,
 		[]string{"http://localhost:5173"},
+		false,
 	)
 	server := httptest.NewServer(withDefaultTestOrigin(handlers.Router(authenticator, false)))
 
