@@ -1,24 +1,20 @@
 # Chinese Laoshi — https://chineselaoshi.slavoyar.tech/
+# Cloudflare may prepend managed Content-Signal rules (AI/training Disallows).
+# Keep this file simple so it does not Allow bots Cloudflare already blocks.
+# Use /app$ + /app/ — never bare /app (that would also match /apple-touch-icon.png).
+
 User-agent: *
 Allow: /
 Disallow: /api/
+Disallow: /app$
 Disallow: /app/
 
-# Common AI / search crawlers (explicit allow; same /api/ disallow as wildcard)
-User-agent: GPTBot
-User-agent: ChatGPT-User
-User-agent: Google-Extended
+# Primary search crawlers (marketing pages only; study app stays out)
 User-agent: Googlebot
 User-agent: Bingbot
-User-agent: anthropic-ai
-User-agent: ClaudeBot
-User-agent: Claude-Web
-User-agent: PerplexityBot
-User-agent: Bytespider
-User-agent: CCBot
-User-agent: Applebot-Extended
 Allow: /
 Disallow: /api/
+Disallow: /app$
 Disallow: /app/
 
 Sitemap: https://chineselaoshi.slavoyar.tech/sitemap.xml
