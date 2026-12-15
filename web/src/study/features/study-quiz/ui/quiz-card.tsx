@@ -144,7 +144,7 @@ export const QuizCard = ({ card, mode, paused = false, initialDistractors, onNex
   const promptLabel = mode === 'pinyin' ? t('quiz.pickPinyin') : t('quiz.pickTranslation');
 
   return (
-    <div className='flex w-full max-w-md flex-col gap-3 rounded-2xl border bg-card p-3 sm:gap-4 sm:p-4 md:w-[500px]'>
+    <div className='flex w-full max-w-md flex-col gap-3 rounded-lg border border-border bg-card p-3 sm:gap-4 sm:p-4 md:w-[500px]'>
       <p className='text-center text-xs text-muted-foreground sm:text-sm' data-testid={testIds.quiz.prompt}>
         {promptLabel}
       </p>

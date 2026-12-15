@@ -1,3 +1,4 @@
+import { marketingFontVariables } from '../../marketing-fonts';
 import { StudyApp } from '../study-app';
 
 export function generateStaticParams() {
@@ -5,5 +6,9 @@ export function generateStaticParams() {
 }
 
 export default function StudyPage() {
-  return <StudyApp />;
+  return (
+    <div className={`${marketingFontVariables} h-full min-h-0`}>
+      <StudyApp />
+    </div>
+  );
 }

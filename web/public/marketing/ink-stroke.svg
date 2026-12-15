@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 200" fill="none" aria-hidden="true">
+  <path
+    d="M12 118 C 90 40, 160 160, 250 92 C 320 40, 360 150, 440 88 C 520 30, 560 140, 640 78 C 700 40, 740 110, 788 96"
+    stroke="currentColor"
+    stroke-width="14"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    opacity="0.55"
+  />
+  <path
+    d="M40 142 C 120 70, 180 170, 280 110 C 360 60, 400 160, 490 105 C 570 55, 620 145, 760 118"
+    stroke="currentColor"
+    stroke-width="4"
+    stroke-linecap="round"
+    opacity="0.28"
+  />
+</svg>

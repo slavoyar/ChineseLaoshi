@@ -1,4 +1,21 @@
 .shell {
+  /* Align with landing marketing tokens */
+  --paper: hsl(210 20% 98%);
+  --ink: hsl(210 28% 10%);
+  --muted: hsl(210 10% 42%);
+  --teal: hsl(173 58% 34%);
+  --teal-bright: hsl(173 52% 42%);
+  --stroke: hsl(170 12% 72%);
+  --band: color-mix(in srgb, var(--teal) 8%, var(--paper));
+  --surface: color-mix(in srgb, var(--ink) 3.5%, var(--paper));
+  --ring: 173 58% 34%;
+  --cta-fg: hsl(210 28% 10%);
+  --on-dark: hsl(210 40% 98%);
+  --pad-x: clamp(1.25rem, 4vw, 3.5rem);
+  --font-display-stack: var(--font-display), 'Noto Serif SC', 'Songti SC', serif;
+  --font-brand-stack: var(--font-brand), 'Noto Serif SC', 'Songti SC', serif;
+  --font-body-stack: var(--font-body), 'Source Sans 3', 'Noto Sans SC', system-ui, sans-serif;
+
   box-sizing: border-box;
   min-height: 100svh;
   min-height: 100dvh;
@@ -8,9 +25,22 @@
   overflow-x: clip;
   padding-top: var(--tg-content-safe-top, var(--tg-safe-top, 0px));
   padding-bottom: var(--tg-content-safe-bottom, var(--tg-safe-bottom, 0px));
-  background: hsl(var(--background));
-  color: hsl(var(--foreground));
-  font-family: ui-sans-serif, system-ui, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body-stack);
+}
+
+:global(html.dark) .shell {
+  --paper: hsl(210 22% 7%);
+  --ink: hsl(210 20% 96%);
+  --muted: hsl(210 10% 64%);
+  --teal: hsl(173 55% 48%);
+  --teal-bright: hsl(173 58% 55%);
+  --stroke: hsl(170 10% 28%);
+  --band: color-mix(in srgb, var(--teal) 12%, var(--paper));
+  --surface: color-mix(in srgb, var(--ink) 6%, var(--paper));
+  --ring: 173 55% 48%;
+  --cta-fg: hsl(210 28% 10%);
 }
 
 .shell *,
@@ -22,16 +52,17 @@
 .header {
   flex-shrink: 0;
   height: 80px;
-  border-bottom: 1px solid hsl(var(--border));
-  background: hsl(var(--card));
+  border-bottom: 1px solid color-mix(in srgb, var(--stroke) 70%, transparent);
+  background: color-mix(in srgb, var(--paper) 92%, transparent);
+  backdrop-filter: blur(8px);
 }
 
 .bar {
   width: 100%;
-  max-width: 42rem;
+  max-width: 48rem;
   height: 100%;
   margin: 0 auto;
-  padding: 0 1rem;
+  padding: 0 var(--pad-x);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -43,52 +74,73 @@
   align-items: center;
   justify-content: center;
   min-height: 40px;
-  color: hsl(var(--muted-foreground));
+  color: var(--teal);
   text-decoration: none;
   font-size: 0.875rem;
   line-height: 1.5;
+  font-weight: 600;
 }
 
 .navLink:hover {
-  color: hsl(var(--foreground));
+  color: var(--ink);
 }
 
 .main {
   flex: 1;
   min-width: 0;
   width: 100%;
+  background:
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--teal) 6%, var(--paper)) 0%,
+      var(--paper) 12rem
+    );
 }
 
 .article {
   width: 100%;
   max-width: 42rem;
   margin: 0 auto;
-  padding: 2rem 1rem 2.5rem;
+  padding: 2.5rem var(--pad-x) 3.5rem;
   overflow-wrap: anywhere;
 }
 
 .article h1 {
-  margin: 0 0 0.75rem;
-  font-size: 1.5rem;
+  margin: 0 0 0.85rem;
+  font-family: var(--font-display-stack);
+  font-size: clamp(1.65rem, 3.5vw, 2.15rem);
   font-weight: 600;
-  line-height: 1.25;
-  letter-spacing: -0.025em;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.article h1::after {
+  content: '';
+  display: block;
+  width: 2.75rem;
+  height: 3px;
+  margin-top: 0.85rem;
+  background: var(--teal);
+  border-radius: 1px;
 }
 
 .article h2 {
-  margin: 2rem 0 0.75rem;
-  font-size: 1.125rem;
+  margin: 2.25rem 0 0.65rem;
+  font-family: var(--font-display-stack);
+  font-size: clamp(1.15rem, 2vw, 1.35rem);
   font-weight: 600;
   line-height: 1.25;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.02em;
+  color: var(--ink);
 }
 
 .article p,
 .article li,
 .article dd {
-  font-size: 0.875rem;
-  line-height: 1.55;
-  color: hsl(var(--muted-foreground));
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--muted);
 }
 
 .article p {
@@ -110,53 +162,52 @@
 }
 
 .article a {
-  color: hsl(173 58% 39%);
-}
-
-:global(html.dark) .article a {
-  color: hsl(173 58% 55%);
+  color: var(--teal);
+  text-underline-offset: 3px;
 }
 
 .article a:hover {
   text-decoration: none;
+  color: var(--ink);
 }
 
 .article a.cta,
 :global(html.dark) .article a.cta {
-  background: hsl(var(--foreground));
-  color: hsl(var(--card));
+  background: var(--teal-bright);
+  color: var(--cta-fg);
   text-decoration: none;
 }
 
 .article a.cta:hover,
 :global(html.dark) .article a.cta:hover {
-  color: hsl(var(--card));
-  opacity: 0.9;
+  color: var(--cta-fg);
+  opacity: 0.94;
 }
 
 .lead {
   margin: 0 0 1.5rem;
   max-width: 40rem;
+  font-size: 1.05rem;
 }
 
 .cta {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 40px;
-  margin-bottom: 0.25rem;
-  padding: 8px 16px;
-  border-radius: 6px;
-  font-size: 0.875rem;
-  font-weight: 600;
+  min-height: 44px;
+  margin-bottom: 0.35rem;
+  padding: 8px 22px;
+  border-radius: 4px;
+  font-size: 0.95rem;
+  font-weight: 700;
   line-height: 1.5;
   text-decoration: none;
-  background: hsl(var(--foreground));
-  color: hsl(var(--card));
+  background: var(--teal-bright);
+  color: var(--cta-fg);
 }
 
 .cta:hover {
-  opacity: 0.9;
+  opacity: 0.94;
 }
 
 .cross {
@@ -164,12 +215,18 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 0.5rem 0.75rem;
-  margin: 2rem 0 0;
-  font-size: 0.875rem;
+  margin: 2.5rem 0 0;
+  padding-top: 1.5rem;
+  border-top: 1px solid color-mix(in srgb, var(--stroke) 70%, transparent);
+  font-size: 0.9rem;
+}
+
+.cross a {
+  font-weight: 600;
 }
 
 .cross span {
-  color: hsl(var(--muted-foreground));
+  color: var(--muted);
 }
 
 .navLink:focus-visible,
@@ -179,12 +236,36 @@
   outline-offset: 2px;
 }
 
-@media (min-width: 40rem) {
-  .article {
-    padding: 2.5rem 1.25rem 3rem;
+/* Soft page entrance */
+@media (prefers-reduced-motion: no-preference) {
+  :global(.motionReady) .article [data-reveal] {
+    opacity: 0;
+    transform: translateY(16px);
+    transition:
+      opacity 650ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  .article h1 {
-    font-size: 1.75rem;
+  :global(.motionReady) .article [data-reveal]:global(.isVisible) {
+    opacity: 1;
+    transform: none;
+  }
+
+  :global(.motionReady.reduceMotion) .article [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .navLink,
+  .cta,
+  .article a {
+    transition: color 160ms ease, opacity 160ms ease;
+  }
+}
+
+@media (min-width: 40rem) {
+  .article {
+    padding: 3rem var(--pad-x) 4rem;
   }
 }

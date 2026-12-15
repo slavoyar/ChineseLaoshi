@@ -17,7 +17,8 @@ export const StudyModes = ({ groupId, disabled, showLabel = true, className }: P
     <div className={cn('flex flex-col gap-1.5 sm:gap-2', className)} data-tour='study-modes'>
       {showLabel && (
         <h1
-          className='text-center text-lg font-semibold text-foreground sm:text-xl'
+          className='text-center text-lg font-semibold tracking-tight text-foreground sm:text-xl'
+          style={{ fontFamily: 'var(--font-display-stack)' }}
           data-testid={testIds.studyModes.heading}
         >
           {t('studyModes.title')}

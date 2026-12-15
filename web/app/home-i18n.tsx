@@ -9,6 +9,11 @@ const copy = {
     pitch:
       'Chinese Laoshi (中国老师) helps you write Chinese characters online and drill Mandarin translations with custom flashcard decks — free, on phone, tablet, or desktop. No app install.',
     cta: 'Start practicing',
+    eyebrowPractice: 'Practice',
+    eyebrowModes: 'Modes',
+    eyebrowDecks: 'Decks',
+    eyebrowSteps: 'Steps',
+    eyebrowFaq: 'FAQ',
     handwritingTitle: 'Hanzi handwriting practice',
     handwritingBody:
       'Write Chinese characters in your browser with stroke feedback. Draw with your finger on a phone or tablet, or with a mouse on desktop. Stroke-order feedback is part of handwriting practice — no extra app.',
@@ -61,6 +66,11 @@ const copy = {
     pitch:
       'Chinese Laoshi (中国老师) помогает писать иероглифы онлайн и тренировать переводы с собственными колодами карточек — бесплатно на телефоне, планшете или компьютере. Без установки приложения.',
     cta: 'Начать практику',
+    eyebrowPractice: 'Практика',
+    eyebrowModes: 'Режимы',
+    eyebrowDecks: 'Колоды',
+    eyebrowSteps: 'Шаги',
+    eyebrowFaq: 'Вопросы',
     handwritingTitle: 'Письмо иероглифов',
     handwritingBody:
       'Пишите иероглифы в браузере с обратной связью по чертам. Рисуйте пальцем на телефоне или планшете, или мышью на компьютере. Обратная связь по порядку черт входит в режим письма — без отдельного приложения.',

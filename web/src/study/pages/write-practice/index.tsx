@@ -347,7 +347,7 @@ export const WritePractice = () => {
   if (sessionPhase === 'complete') {
     return (
       <div className='flex h-full w-full items-center justify-center px-3 py-3 sm:px-4 sm:py-4'>
-        <div className='flex w-full max-w-md flex-col items-center gap-4 rounded-2xl border bg-card p-6 text-center'>
+        <div className='flex w-full max-w-md flex-col items-center gap-4 rounded-lg border border-border bg-card p-6 text-center'>
           <h2 className='text-xl font-semibold text-foreground' data-testid={testIds.session.complete}>
             {t('session.completeTitle')}
           </h2>

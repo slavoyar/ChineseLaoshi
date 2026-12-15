@@ -13,14 +13,15 @@ import (
 )
 
 type Handlers struct {
-	Groups         *GroupHandler
-	Cards          *CardHandler
-	Words          *WordHandler
-	Auth           *AuthHandler
-	Pinyin         *PinyinHandler
-	users          *repository.UserRepository
-	templateEmail  string
-	allowedOrigins []string
+	Groups             *GroupHandler
+	Cards              *CardHandler
+	Words              *WordHandler
+	Auth               *AuthHandler
+	Pinyin             *PinyinHandler
+	users              *repository.UserRepository
+	templateEmail      string
+	allowedOrigins     []string
+	allowPrivateDevWeb bool
 }
 
 func NewHandlers(
@@ -32,14 +33,16 @@ func NewHandlers(
 	templateEmail string,
 	cookieConfig auth.CookieConfig,
 	allowedOrigins []string,
+	allowPrivateDevWeb bool,
 ) *Handlers {
 	h := &Handlers{
-		Words:          NewWordHandler(wordService),
-		Auth:           NewAuthHandler(authService, cookieConfig),
-		Pinyin:         NewPinyinHandler(),
-		users:          users,
-		templateEmail:  templateEmail,
-		allowedOrigins: allowedOrigins,
+		Words:              NewWordHandler(wordService),
+		Auth:               NewAuthHandler(authService, cookieConfig),
+		Pinyin:             NewPinyinHandler(),
+		users:              users,
+		templateEmail:      templateEmail,
+		allowedOrigins:     allowedOrigins,
+		allowPrivateDevWeb: allowPrivateDevWeb,
 	}
 	h.Groups = NewGroupHandler(groupService, h.resolveUserID)
 	h.Cards = NewCardHandler(cardService, h.resolveUserID)
@@ -57,7 +60,7 @@ func (h *Handlers) Router(authenticator auth.Authenticator, enableLogger bool) h
 	r.Use(middleware.OptionalAuth(authenticator))
 
 	r.Route("/api", func(r chi.Router) {
-		r.Use(RequireAllowedOrigin(h.allowedOrigins))
+		r.Use(RequireAllowedOrigin(h.allowedOrigins, h.allowPrivateDevWeb))
 
 		r.Route("/auth", func(r chi.Router) {
 			r.Post("/google", h.Auth.GoogleLogin)

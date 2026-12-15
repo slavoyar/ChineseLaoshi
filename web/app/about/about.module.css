@@ -1,20 +1,22 @@
 .strong {
-  color: hsl(var(--foreground));
+  color: var(--ink, hsl(var(--foreground)));
 }
 
 .panel {
-  margin-top: 1.5rem;
-  padding: 1rem 1.1rem;
-  border: 1px solid hsl(var(--border));
-  border-radius: 0.5rem;
+  margin-top: 1.75rem;
+  padding: 1.15rem 0 0;
+  border: none;
+  border-top: 1px solid color-mix(in srgb, var(--stroke, hsl(var(--border))) 70%, transparent);
+  border-radius: 0;
+  background: transparent;
 }
 
 .panel p {
-  margin: 0.35rem 0;
+  margin: 0.4rem 0;
 }
 
 .panel strong {
-  color: hsl(var(--foreground));
+  color: var(--ink, hsl(var(--foreground)));
   font-weight: 600;
 }
 
@@ -23,9 +25,10 @@
 }
 
 .faq dt {
-  color: hsl(var(--foreground));
+  color: var(--ink, hsl(var(--foreground)));
+  font-family: var(--font-display, 'Fraunces', serif);
   font-weight: 600;
-  margin: 1rem 0 0.25rem;
+  margin: 1.15rem 0 0.3rem;
 }
 
 .faq dt:first-child {
@@ -33,5 +36,5 @@
 }
 
 .faq dd {
-  margin: 0 0 0.75rem;
+  margin: 0 0 0.85rem;
 }

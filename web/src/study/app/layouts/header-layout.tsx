@@ -16,30 +16,36 @@ export const HeaderLayout = () => {
       }}
     >
       <Header />
-      <main className='min-h-0 flex-1 overflow-hidden p-2 md:px-5'>
+      <main className='min-h-0 flex-1 overflow-hidden bg-gradient-to-b from-primary/[0.06] to-background p-2 md:px-5'>
         <Suspense fallback={<RouteFallback />}>
           <Outlet />
         </Suspense>
       </main>
-      <footer className='flex min-h-9 shrink-0 flex-wrap items-center justify-center gap-x-3 gap-y-1 border-t bg-card px-4 py-1.5 text-xs text-muted-foreground'>
+      <footer className='flex min-h-9 shrink-0 flex-wrap items-center justify-center gap-x-3 gap-y-1 border-t border-border/80 bg-primary/[0.06] px-4 py-2 text-xs text-muted-foreground'>
         <span>{t('footer.copyright', { year: new Date().getFullYear() })}</span>
         <span aria-hidden='true'>·</span>
         <span className='hidden text-center sm:inline'>{t('footer.tagline')}</span>
         <span className='hidden sm:inline' aria-hidden='true'>
           ·
         </span>
-        <a href='/about' className='underline-offset-4 hover:text-foreground hover:underline'>
+        <a
+          href='/about'
+          className='font-semibold text-primary underline-offset-4 hover:text-foreground hover:underline'
+        >
           {t('common.about')}
         </a>
         <span aria-hidden='true'>·</span>
         <a
           href='/hanzi-handwriting-practice'
-          className='underline-offset-4 hover:text-foreground hover:underline'
+          className='font-semibold text-primary underline-offset-4 hover:text-foreground hover:underline'
         >
           {t('footer.hanzi')}
         </a>
         <span aria-hidden='true'>·</span>
-        <a href='/mandarin-flashcards' className='underline-offset-4 hover:text-foreground hover:underline'>
+        <a
+          href='/mandarin-flashcards'
+          className='font-semibold text-primary underline-offset-4 hover:text-foreground hover:underline'
+        >
           {t('footer.flashcards')}
         </a>
       </footer>

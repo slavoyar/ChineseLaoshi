@@ -72,6 +72,7 @@ func main() {
 		cfg.TemplateEmail,
 		cookieConfig,
 		cfg.AllowedOrigins,
+		cfg.NodeEnv != "production",
 	)
 	enableLogger := cfg.NodeEnv != "test"
 	server := &http.Server{

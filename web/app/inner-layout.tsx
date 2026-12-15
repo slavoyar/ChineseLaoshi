@@ -1,6 +1,8 @@
 import type { ReactNode } from 'react';
 
 import styles from './inner-layout.module.css';
+import { marketingFontVariables } from './marketing-fonts';
+import { MarketingMotion } from './marketing-motion';
 import { SiteBrand } from './site-brand';
 import { SiteFooter } from './site-footer';
 
@@ -12,8 +14,9 @@ type InnerLayoutProps = {
 
 export function InnerLayout({ nav, before, children }: InnerLayoutProps) {
   return (
-    <div className={styles.shell}>
+    <div className={`${styles.shell} ${marketingFontVariables}`} data-marketing-root>
       {before}
+      <MarketingMotion />
       <header className={styles.header}>
         <div className={styles.bar}>
           <SiteBrand />

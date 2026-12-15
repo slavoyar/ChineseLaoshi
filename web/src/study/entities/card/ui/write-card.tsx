@@ -326,7 +326,7 @@ export const WriteCard = ({
   return (
     <div
       ref={ref}
-      className='flex w-full max-w-md flex-col gap-3 rounded-2xl border bg-card p-3 sm:gap-4 sm:p-4 md:w-[500px]'
+      className='flex w-full max-w-md flex-col gap-3 rounded-lg border border-border bg-card p-3 sm:gap-4 sm:p-4 md:w-[500px]'
     >
       {skipProgress && (
         <div

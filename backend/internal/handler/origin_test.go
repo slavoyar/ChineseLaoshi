@@ -38,6 +38,31 @@ func TestRequestOriginAllowed(t *testing.T) {
 	}
 }
 
+func TestRequestOriginAllowedPrivateDevWeb(t *testing.T) {
+	allowed := []string{"http://localhost:3001"}
+	req := httptest.NewRequest(http.MethodGet, "/api/groups", nil)
+	req.Header.Set("Origin", "http://172.30.0.2:3001")
+
+	if requestOriginAllowedOpts(req, allowed, false) {
+		t.Fatal("expected private IP rejected when allowPrivateDevWeb is false")
+	}
+	if !requestOriginAllowedOpts(req, allowed, true) {
+		t.Fatal("expected private IP :3001 allowed when allowPrivateDevWeb is true")
+	}
+
+	badPort := httptest.NewRequest(http.MethodGet, "/api/groups", nil)
+	badPort.Header.Set("Origin", "http://172.30.0.2:4000")
+	if requestOriginAllowedOpts(badPort, allowed, true) {
+		t.Fatal("expected non-3001 private origin rejected")
+	}
+
+	httpsPrivate := httptest.NewRequest(http.MethodGet, "/api/groups", nil)
+	httpsPrivate.Header.Set("Origin", "https://172.30.0.2:3001")
+	if requestOriginAllowedOpts(httpsPrivate, allowed, true) {
+		t.Fatal("expected https private origin rejected")
+	}
+}
+
 func TestRequestOriginAllowedEmptyList(t *testing.T) {
 	req := httptest.NewRequest(http.MethodPost, "/api/auth/google", nil)
 	req.Header.Set("Origin", "http://localhost:5173")
@@ -47,6 +72,9 @@ func TestRequestOriginAllowedEmptyList(t *testing.T) {
 	if requestOriginAllowed(req, []string{}) {
 		t.Fatal("expected rejected when allowlist is empty slice")
 	}
+	if requestOriginAllowedOpts(req, nil, true) {
+		t.Fatal("expected empty allowlist still rejected even with private-dev flag")
+	}
 }
 
 func TestRequireAllowedOriginMiddleware(t *testing.T) {
@@ -54,7 +82,7 @@ func TestRequireAllowedOriginMiddleware(t *testing.T) {
 	next := http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		w.WriteHeader(http.StatusNoContent)
 	})
-	h := RequireAllowedOrigin(allowed)(next)
+	h := RequireAllowedOrigin(allowed, false)(next)
 
 	t.Run("allowed origin", func(t *testing.T) {
 		req := httptest.NewRequest(http.MethodGet, "/api/groups", nil)
@@ -82,6 +110,17 @@ func TestRequireAllowedOriginMiddleware(t *testing.T) {
 		h.ServeHTTP(rec, req)
 		if rec.Code != http.StatusForbidden {
 			t.Fatalf("expected 403, got %d", rec.Code)
+		}
+	})
+
+	t.Run("private dev web allowed", func(t *testing.T) {
+		dev := RequireAllowedOrigin([]string{"http://localhost:3001"}, true)(next)
+		req := httptest.NewRequest(http.MethodGet, "/api/groups", nil)
+		req.Header.Set("Origin", "http://10.0.0.5:3001")
+		rec := httptest.NewRecorder()
+		dev.ServeHTTP(rec, req)
+		if rec.Code != http.StatusNoContent {
+			t.Fatalf("expected 204, got %d", rec.Code)
 		}
 	})
 }
