@@ -44,7 +44,7 @@
   /* Re-resolve stacks where next/font variables are actually defined */
   .marketing-fonts {
     --font-display-stack: var(--font-display), 'Noto Serif SC', 'Songti SC', serif;
-    --font-brand-stack: var(--font-brand), 'Noto Serif SC', 'Songti SC', serif;
+    --font-brand-stack: 'Noto Serif SC', 'Songti SC', serif;
     --font-body-stack: var(--font-body), 'Source Sans 3', 'Noto Sans SC', system-ui, sans-serif;
     font-family: var(--font-body-stack);
   }

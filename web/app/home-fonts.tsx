@@ -1,7 +1,7 @@
 export {
   fontBody,
-  fontBrand,
   fontDisplay,
   homeFontVariables,
+  MarketingFontLinks,
   marketingFontVariables,
 } from './marketing-fonts';

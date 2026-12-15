@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
 
 import './globals.css';
+import { MarketingFontLinks } from './marketing-fonts';
 import { ThemeSync } from './theme-sync';
 
 const themeInitScript = `(function(){var dark=window.matchMedia('(prefers-color-scheme: dark)').matches;if(dark)document.documentElement.classList.add('dark');})();`;
@@ -54,6 +55,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
+        <MarketingFontLinks />
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
       <body>

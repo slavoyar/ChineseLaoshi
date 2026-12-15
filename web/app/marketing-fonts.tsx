@@ -1,19 +1,18 @@
-import { Fraunces, Noto_Serif_SC, Source_Sans_3 } from 'next/font/google';
+import { Fraunces, Source_Sans_3 } from 'next/font/google';
 
-/** Shared marketing font stack (landing + about/feature pages), not the study app. */
+/**
+ * Shared marketing font stack (landing + about/feature + study chrome).
+ *
+ * Noto Serif SC is intentionally NOT loaded via next/font/google: under Turbopack
+ * (next dev / Playwright webServer) CJK faces expand to many unicode-range files and
+ * fail with "next/font/google queries have exactly one entry". Brand CJK is loaded
+ * with a stylesheet link instead — see MarketingFontLinks.
+ */
 export const fontDisplay = Fraunces({
   subsets: ['latin'],
   weight: ['600', '700'],
   variable: '--font-display',
   display: 'swap',
-});
-
-export const fontBrand = Noto_Serif_SC({
-  subsets: ['latin'],
-  weight: ['600', '700'],
-  variable: '--font-brand',
-  display: 'swap',
-  preload: false,
 });
 
 export const fontBody = Source_Sans_3({
@@ -24,7 +23,21 @@ export const fontBody = Source_Sans_3({
 });
 
 /** Includes `.marketing-fonts` so stack tokens resolve where Next font vars are set. */
-export const marketingFontVariables = `marketing-fonts ${fontDisplay.variable} ${fontBrand.variable} ${fontBody.variable}`;
+export const marketingFontVariables = `marketing-fonts ${fontDisplay.variable} ${fontBody.variable}`;
 
 /** @deprecated Use marketingFontVariables */
 export const homeFontVariables = marketingFontVariables;
+
+/** Load Noto Serif SC for brand/CJK without next/font (Turbopack-safe). */
+export function MarketingFontLinks() {
+  return (
+    <>
+      <link rel="preconnect" href="https://fonts.googleapis.com" />
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700&display=swap"
+      />
+    </>
+  );
+}
