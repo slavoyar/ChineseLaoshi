@@ -56,6 +56,14 @@ const faqJsonLd = {
             text: 'Yes. Draw characters with your finger on a phone or tablet, or with a mouse on desktop, and get stroke-order feedback.',
           },
         },
+        {
+          '@type': 'Question',
+          name: 'Is Chinese Laoshi an HSK course?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'No. It is a practice tool for vocabulary you choose. You can organize decks by HSK level or any other scheme, but there is no fixed built-in curriculum.',
+          },
+        },
       ],
     },
   ],
@@ -82,6 +90,11 @@ export default function AboutPage() {
       <p data-i18n="intro">
         Chinese Laoshi (中国老师) helps you write Chinese characters online and drill Mandarin
         translations with your own flashcards — free, in the browser on phone, tablet, or desktop.
+      </p>
+      <p data-i18n="introMore">
+        It is built for learners who bring their own vocabulary: class lists, textbook chapters, or
+        words from daily life. You practice handwriting and flashcard drills on the same decks, then
+        optionally sign in so that vocabulary follows you across devices.
       </p>
 
       <h2 data-i18n="featuresTitle">Features</h2>
@@ -142,6 +155,11 @@ export default function AboutPage() {
         <dd data-i18n="faqPhoneAnswer">
           Yes. Draw characters with your finger on a phone or tablet, or with a mouse on desktop, and
           get stroke-order feedback.
+        </dd>
+        <dt data-i18n="faqHskQuestion">Is Chinese Laoshi an HSK course?</dt>
+        <dd data-i18n="faqHskAnswer">
+          No. It is a practice tool for vocabulary you choose. You can organize decks by HSK level or
+          any other scheme, but there is no fixed built-in curriculum.
         </dd>
       </dl>
 
